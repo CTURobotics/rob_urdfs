@@ -1,0 +1,338 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rv6s">
+
+  <!-- base_link -->
+  <link name="base_link" >
+    <visual>
+      <geometry>
+          <mesh filename="package://mitsubishi_arm_description/meshes/rv-6s/rv-6s_base.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <origin rpy="${3.1415926535897931/2} 0 ${3.1415926535897931/2}"/>
+      <material name="gray">
+          <color rgba="0.7 0.7 0.7 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+          <mesh filename="package://mitsubishi_arm_description/collision/rv-6s/rv-6s_base.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <origin rpy="${3.1415926535897931/2} 0 ${3.1415926535897931/2}"/>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 1" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia
+          ixx="1.0" ixy="0.0" ixz="0.0"
+          iyy="1.0" iyz="0.0"
+          izz="1.0"/>
+  </inertial>
+  </link>
+
+  <joint name="j1" type="revolute">
+      <axis xyz="0 0 1"/>
+      <limit effort="1000.0" lower="${(-170+5)*3.1415926535897931/180}" upper="${(170-5)*3.1415926535897931/180}" velocity="${5}"/>
+      <parent link="base_link"/>
+      <child link="shoulder"/>
+      <origin xyz="0 0 0.239"/>
+      <dynamics dam3.1415926535897931ng="100.0" friction="100.0" />
+  </joint>
+
+  <!-- shoulder-->
+  <link name="shoulder">
+      <visual>
+          <geometry>
+              <mesh filename="package://mitsubishi_arm_description/meshes/rv-6s/rv-6s_shoulder.stl" scale="0.001 0.001 0.001"/>
+          </geometry>
+          <origin xyz="0 0 0.038" rpy="${3.1415926535897931/2} 0 ${3.1415926535897931/2}"/>
+          <material name="grey">
+              <color rgba="0.7 0.7 0.7 1"/>
+          </material>
+      </visual>
+      <collision>
+          <geometry>
+				  <mesh filename="package://mitsubishi_arm_description/collision/rv-6s/rv-6s_shoulder.stl" scale="0.001 0.001 0.001"/>
+          </geometry>
+          <origin xyz="0 0 0.038" rpy="${3.1415926535897931/2} 0 ${3.1415926535897931/2}"/>
+      </collision>
+      <inertial>
+          <origin xyz="0 0 1" rpy="0 0 0"/>
+          <mass value="0.01"/>
+          <inertia
+              ixx="1.0" ixy="0.0" ixz="0.0"
+              iyy="1.0" iyz="0.0"
+              izz="1.0"/>
+      </inertial>
+  </link>
+
+  <joint name="j2" type="revolute">
+      <axis xyz="0 0 1"/>
+      <limit effort="1000.0" lower="${-92*3.1415926535897931/180}" upper="${(135-5)*3.1415926535897931/180}" velocity="${5}"/>
+      <parent link="shoulder"/>
+      <child link="upper_arm"/>
+      <origin xyz="0.085 0 0.111" rpy="${3.1415926535897931/2} 0 ${3.1415926535897931}"/>
+      <dynamics dam3.1415926535897931ng="100.0" friction="100.0" />
+  </joint>
+
+
+  <!-- upper_arm -->
+  <link name="upper_arm">
+      <visual>
+          <geometry>
+              <mesh filename="package://mitsubishi_arm_description/meshes/rv-6s/rv-6s_no1arm.stl" scale="0.001 0.001 0.001"/>
+          </geometry>
+          <origin xyz="0 0 0.113" rpy="0 ${-3.1415926535897931/2} 0"/>
+          <material name="grey">
+              <color rgba="0.7 0.7 0.7 1"/>
+          </material>
+      </visual>
+      <collision>
+          <geometry>
+              <mesh filename="package://mitsubishi_arm_description/collision/rv-6s/rv-6s_no1arm.stl" scale="0.001 0.001 0.001"/>
+          </geometry>
+          <origin xyz="0 0 0.113" rpy="0 ${-3.1415926535897931/2} 0"/>
+      </collision>
+      <inertial>
+          <origin xyz="0 0 1" rpy="0 0 0"/>
+          <mass value="0.01"/>
+          <inertia
+              ixx="1.0" ixy="0.0" ixz="0.0"
+              iyy="1.0" iyz="0.0"
+              izz="1.0"/>
+      </inertial>
+  </link>
+
+  <joint name="j3" type="revolute">
+      <axis xyz="0 0 1"/>
+      <limit effort="1000.0" lower="${(-107+5)*3.1415926535897931/180}" upper="${(166-5)*3.1415926535897931/180}" velocity="${5}"/>
+      <parent link="upper_arm"/>
+      <child link="elbow"/>
+      <origin xyz="0 0.28 0.0" rpy="0 0 ${3.1415926535897931/2}"/>
+      <dynamics dam3.1415926535897931ng="100.0" friction="100.0" />
+  </joint>
+
+  <!-- elbow -->
+  <link name="elbow">
+      <visual>
+          <geometry>
+              <mesh filename="package://mitsubishi_arm_description/meshes/rv-6s/rv-6s_elbow.stl" scale="0.001 0.001 0.001"/>
+          </geometry>
+          <origin xyz="0 0 0.1055" rpy="0 ${-3.1415926535897931/2} ${3.1415926535897931}"/>
+          <material name="grey">
+              <color rgba="0.7 0.7 0.7 1"/>
+          </material>
+      </visual>
+      <collision>
+          <geometry>
+              <mesh filename="package://mitsubishi_arm_description/collision/rv-6s/rv-6s_elbow.stl" scale="0.001 0.001 0.001"/>
+          </geometry>
+          <origin xyz="0 0 0.1055" rpy="0 ${-3.1415926535897931/2} ${3.1415926535897931}"/>
+      </collision>
+      <inertial>
+          <origin xyz="0 0 1" rpy="0 0 0"/>
+          <mass value="0.01"/>
+          <inertia
+              ixx="1.0" ixy="0.0" ixz="0.0"
+              iyy="1.0" iyz="0.0"
+              izz="1.0"/>
+      </inertial>
+  </link>
+
+  <joint name="j4" type="revolute">
+      <axis xyz="0 0 1"/>
+      <limit effort="1000.0" lower="${(-160+5)*3.1415926535897931/180}" upper="${(160-5)*3.1415926535897931/180}" velocity="${5}"/>
+      <parent link="elbow"/>
+      <child link="fore_arm"/>
+			<origin xyz="${0.1} ${-0.1+0.0000} -0.00"  rpy="0 ${3.1415926535897931/2} 0"/>
+      <dynamics dam3.1415926535897931ng="100.0" friction="100.0" />
+  </joint>
+
+  <!-- fore_arm -->
+  <link name="fore_arm">
+      <visual>
+          <geometry>
+              <mesh filename="package://mitsubishi_arm_description/meshes/rv-6s/rv-6s_joint_arm.stl" scale="0.001 0.001 0.001"/>
+          </geometry>
+					<origin xyz="0.00035 -0.0002 -0.0003" rpy="0 0 ${3.1415926535897931}"/>
+          <material name="grey">
+              <color rgba="0.7 0.7 0.7 1"/>
+          </material>
+	  <origin xyz="0 0 0.0" rpy="0 0 ${3.1415926535897931}"/>
+      </visual>
+      		<visual>
+          	<geometry>
+							<box size="0.092 0.12 0.0165"/>
+          	</geometry>
+						<origin xyz="-0.00315 -0.0002 -0.0085" rpy="0 0 ${3.1415926535897931}"/>
+						<material name="grey">
+            	<color rgba="1 0 0. 1"/>
+          	</material>
+      		</visual>
+      <collision>
+          <geometry>
+              <mesh filename="package://mitsubishi_arm_description/collision/rv-6s/rv-6s_joint_arm.stl" scale="0.001 0.001 0.001"/>
+          </geometry>
+					<origin xyz="0.00035 -0.0002 -0.0003" rpy="0 0 ${3.1415926535897931}"/>
+          <material name="grey">
+              <color rgba="0.7 0.7 0.7 1"/>
+          </material>
+      </collision>
+			<collision>
+          	<geometry>
+							<box size="0.092 0.12 0.0165"/>
+          	</geometry>
+						<origin xyz="-0.00315 -0.0002 -0.0085" rpy="0 0 ${3.1415926535897931}"/>
+						<material name="grey">
+            	<color rgba="1 0 0. 1"/>
+          	</material>
+			</collision>
+      <inertial>
+          <origin xyz="0 0 1" rpy="0 0 0"/>
+          <mass value="0.01"/>
+          <inertia
+              ixx="1.0" ixy="0.0" ixz="0.0"
+              iyy="1.0" iyz="0.0"
+              izz="1.0"/>
+      </inertial>
+  </link>
+
+  <joint name="j5" type="revolute">
+      <axis xyz="-1 0 0"/>
+      <limit effort="1000.0" lower="${(-120+5)*3.1415926535897931/180}" upper="${(120-5)*3.1415926535897931/180}" velocity="${5}"/>
+      <parent link="fore_arm"/>
+      <child link="wrist"/>
+      <origin xyz="0.0 ${0} ${0.315-0.1}"  rpy="0.0 0 0"/>
+      <dynamics dam3.1415926535897931ng="100.0" friction="100.0" />
+  </joint>
+
+  <!-- wrist -->
+  <link name="wrist">
+      <visual>
+          <geometry>
+              <mesh filename="package://mitsubishi_arm_description/meshes/rv-6s/rv-6s_wrist.stl" scale="0.001 0.001 0.001"/>
+          </geometry>
+					<origin xyz="-0.0065 0 0" rpy="0 0 ${-3.1415926535897931/2}"/>
+          <material name="grey">
+              <color rgba="0.7 0.7 0.7 1"/>
+          </material>
+      </visual>
+      <collision>
+          <geometry>
+              <mesh filename="package://mitsubishi_arm_description/collision/rv-6s/rv-6s_wrist.stl" scale="0.001 0.001 0.001"/>
+          </geometry>
+					<origin xyz="-0.0065 0 0" rpy="0 0 ${-3.1415926535897931/2}"/>
+          <material name="grey">
+              <color rgba="0.7 0.7 0.7 1"/>
+          </material>
+      </collision>
+      <inertial>
+          <origin xyz="0 0 1" rpy="0 0 0"/>
+          <mass value="0.01"/>
+          <inertia
+              ixx="1.0" ixy="0.0" ixz="0.0"
+              iyy="1.0" iyz="0.0"
+              izz="1.0"/>
+      </inertial>
+  </link>
+
+	<!-- disc -->
+	<link name="disc">
+			<visual>
+					<geometry>
+							<mesh filename="package://mitsubishi_arm_description/meshes/rv-6s/rv-6s_disc.stl" scale="0.001 0.001 0.001"/>
+					</geometry>
+					<origin xyz="0.00 0 0.0"  rpy="${-3.1415926535897931/2} 0 ${0}"/>
+					<material name="grey">
+              <color rgba="0.7 0.7 0.7 1"/>
+          </material>
+			</visual>
+			<collision>
+					<geometry>
+						<mesh filename="package://mitsubishi_arm_description/collision/rv-6s/rv-6s_disc.stl" scale="0.001 0.001 0.001"/>
+					</geometry>
+					<origin xyz="0.00 0 0.0"  rpy="${-3.1415926535897931/2} 0 ${0}"/>
+					<material name="grey">
+              <color rgba="0.7 0.7 0.7 1"/>
+          </material>
+			</collision>
+      <inertial>
+          <origin xyz="0 0 1" rpy="0 0 0"/>
+          <mass value="0.01"/>
+          <inertia
+              ixx="1.0" ixy="0.0" ixz="0.0"
+              iyy="1.0" iyz="0.0"
+              izz="1.0"/>
+      </inertial>
+	</link>
+
+
+  <joint name="j6" type="revolute">
+      <axis xyz="0 0 1"/>
+      <limit effort="1000.0" lower="${(-360+5)*3.1415926535897931/180}" upper="${(360-5)*3.1415926535897931/180}" velocity="${5}"/>
+      <parent link="wrist"/>
+      <child link="disc"/>
+      <origin xyz="${0.0} ${-0.0000} 0.062"  rpy="0 0 0"/>
+      <dynamics dam3.1415926535897931ng="10.0" friction="100.0" />
+  </joint>
+
+
+  <transmission name="tran1">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="j1">
+          <hardwareInterface>PositionJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="motor1">
+          <hardwareInterface>PositionJointInterface</hardwareInterface>
+      </actuator>
+  </transmission>
+
+  <transmission name="tran2">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="j2">
+          <hardwareInterface>PositionJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="motor2">
+          <hardwareInterface>PositionJointInterface</hardwareInterface>
+      </actuator>
+  </transmission>
+
+  <transmission name="tran3">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="j3">
+          <hardwareInterface>PositionJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="motor3">
+          <hardwareInterface>PositionJointInterface</hardwareInterface>
+      </actuator>
+  </transmission>
+
+  <transmission name="tran4">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="j4">
+          <hardwareInterface>PositionJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="motor4">
+          <hardwareInterface>PositionJointInterface</hardwareInterface>
+      </actuator>
+  </transmission>
+
+  <transmission name="tran5">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="j5">
+          <hardwareInterface>PositionJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="motor5">
+          <hardwareInterface>PositionJointInterface</hardwareInterface>
+      </actuator>
+  </transmission>
+
+  <transmission name="tran6">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="j6">
+          <hardwareInterface>PositionJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="motor6">
+          <hardwareInterface>PositionJointInterface</hardwareInterface>
+      </actuator>
+  </transmission>
+
+</robot>
