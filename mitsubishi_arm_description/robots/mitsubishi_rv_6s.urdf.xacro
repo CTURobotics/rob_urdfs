@@ -1,6 +1,17 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://ros.org/wiki/xacro" name="mitsubishi_arm">
-  <property name="PI" value="3.1415926535897931" />
+  <!--
+    Mitsubishi RV-6S used at CTU.
+
+    Kinematics follow ctu_mitsubishi (https://github.com/CTURobotics/ctu_mitsubishi):
+      pose of link 'flange' == Rv6s.fk(q) for the same q, joint limits are Rv6s.q_min/q_max.
+
+    Arguments:
+      with_table true | false   adds the table the robot is mounted on (default true)
+      with_cage  true | false   adds the safety cage (default false)
+  -->
+  <xacro:arg name="with_table" default="true"/>
+  <xacro:arg name="with_cage" default="false"/>
 
   <link name="world"/>
 
@@ -77,6 +88,7 @@
   <xacro:include filename="$(find mitsubishi_arm_description)/urdf/mitsubishi_rv_6s_arm.xacro" />
 
 	<!-- Add table -->
+	<xacro:if value="$(arg with_table)">
 	<link name="table">
 		<visual>
 			<geometry>
@@ -104,8 +116,10 @@
 		<parent link="base_link"/>
 		<child link="table"/>
 	</joint>
+	</xacro:if>
 
 	<!-- Add cage -->
+	<xacro:if value="$(arg with_cage)">
 	<link name="cage">
 		<visual>
 			<geometry>
@@ -132,5 +146,6 @@
     <parent link="base_link"/>
     <child link="cage"/>
 	</joint>
+	</xacro:if>
 
 </robot>

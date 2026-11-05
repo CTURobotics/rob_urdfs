@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package>
+  <name>crs_description</name>
+  <version>0.0.0</version>
+  <description>URDF description of the CRS93/CRS97 robots (A465 kinematics) used at CTU</description>
+
+  <maintainer email="vladimir.petrik@cvut.cz">Vladimir Petrik</maintainer>
+
+  <license>TODO</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+</package>

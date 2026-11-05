@@ -1,50 +1,36 @@
-# Imports
-import yourdfpy
-# RE-ADDED: We need these for manual xacro processing
-import tempfile
-import os
-from xacrodoc import XacroDoc
+"""Visualize the Mitsubishi RV-6S robot from mitsubishi_arm_description.
+
+Usage:
+    python scripts/visualize_mitsubishi_rv6s.py [--no-table] [--cage]
+        [--start Q1 .. Q6] [--goal Q1 .. Q6] [--duration SECONDS]
+
+Without --goal the robot is shown statically in --start configuration.
+With --goal the robot moves back and forth between --start and --goal by linear
+interpolation in joint space. Joint values are in radians, e.g.:
+    python scripts/visualize_mitsubishi_rv6s.py --start 0 0 1.571 0 1.571 0 --goal 1 0.5 1 0 0.5 1
+"""
+
+import argparse
 from pathlib import Path
 
+from robot_viewer import add_motion_args, load_robot, show
 
-base_dir = Path(__file__).parent.parent
-xacro_file_path = base_dir / "mitsubishi_arm_description/urdf/mitsubishi_rv_6s_arm.xacro"
-# xacro_file_path = base_dir / "mitsubishi_arm_description/robots/mitsubishi_rv_6s.urdf.xacro"
+xacro_path = (
+    Path(__file__).parent.parent
+    / "mitsubishi_arm_description/robots/mitsubishi_rv_6s.urdf.xacro"
+)
 
-# RE-ADDED: Define temp_urdf_path outside the try block for the finally clause
-temp_urdf_path = None
+parser = argparse.ArgumentParser()
+parser.add_argument("--no-table", action="store_true")
+parser.add_argument("--cage", action="store_true")
+add_motion_args(parser)
+args = parser.parse_args()
 
-try:
-    # CHANGED: Manually process the xacro file first
-    print(f"Converting {xacro_file_path} to URDF using xacrodoc...")
-    doc = XacroDoc.from_file(xacro_file_path)
-    urdf_content = doc.to_urdf_string()
-
-    # RE-ADDED: Store the URDF in a temporary file
-    with tempfile.NamedTemporaryFile(mode='w', delete=False, suffix=".urdf") as temp_urdf_file:
-        temp_urdf_file.write(urdf_content)
-        temp_urdf_path = temp_urdf_file.name
-
-    print(f"URDF saved to temporary file: {temp_urdf_path}")
-
-    # CHANGED: Load the temporary URDF file (not the xacro)
-    print(f"Loading and visualizing {temp_urdf_path} with yourdfpy...")
-    robot = yourdfpy.URDF.load(temp_urdf_path)
-
-    print("Loading complete. Showing visualization...")
-    robot.show()
-
-    print("Visualization complete. You can close the visualization window.")
-
-except FileNotFoundError:
-    print(f"Error: Xacro file not found at {xacro_file_path}")
-    print("Please double-check the path.")
-except Exception as e:
-    # This will catch errors from the xacro processing or visualization
-    print(f"An error occurred: {e}")
-finally:
-    # RE-ADDED: The finally block to clean up the temp file
-    if temp_urdf_path and os.path.exists(temp_urdf_path):
-        os.remove(temp_urdf_path)
-        print(f"Temporary URDF file {temp_urdf_path} removed.")
-
+robot = load_robot(
+    xacro_path,
+    {
+        "with_table": str(not args.no_table).lower(),
+        "with_cage": str(args.cage).lower(),
+    },
+)
+show(robot, args)
